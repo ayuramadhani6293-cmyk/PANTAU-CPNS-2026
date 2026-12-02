@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantau Formasi CPNS 2026 - Otomatis</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+  <header class="bg-blue-900 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <span class="bg-emerald-500 text-xs font-bold uppercase px-2.5 py-1 rounded-full">
+          Auto-Update Setiap 2 Jam
+        </span>
+        <h1 class="text-2xl font-bold mt-2">Cek Formasi CPNS 2026</h1>
+        <p class="text-blue-200 text-sm">Pemantauan lowongan instansi pusat & daerah secara berkala.</p>
+      </div>
+      <div class="bg-blue-800 border border-blue-700 px-4 py-2.5 rounded-lg text-sm">
+        <p class="text-blue-300 text-xs">Terakhir Diperbarui Sistem:</p>
+        <p id="lastUpdated" class="font-semibold text-white">Memuat...</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-6 flex flex-col md:flex-row gap-3">
+      <input type="text" id="searchInput" value="Teknik Sipil" placeholder="Ketik jurusan atau instansi..." 
+        class="flex-1 px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:outline-none text-sm" />
+      <select id="jenjangFilter" class="px-4 py-2.5 border border-slate-300 rounded-lg text-sm bg-white">
+        <option value="">Semua Jenjang</option>
+        <option value="D-III" selected>Diploma III (D-III)</option>
+        <option value="S-1">Sarjana (S-1)</option>
+        <option value="SLTA">SLTA / Sederajat</option>
+      </select>
+      <button onclick="muatData()" class="bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition">
+        Refresh Data
+      </button>
+    </div>
+
+    <p class="text-sm text-slate-600 mb-3">Ditemukan <span id="jumlahData" class="font-bold text-blue-700">0</span> formasi yang sesuai:</p>
+
+    <div id="daftarFormasi" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </main>
+
+  <script>
+    let semuaData = [];
+
+    async function muatData() {
+      try {
+        const res = await fetch('data.json?t=' + new Date().getTime());
+        const json = await res.json();
+        document.getElementById('lastUpdated').textContent = json.last_updated;
+        semuaData = json.formasi;
+        tampilkanData();
+      } catch (e) {
+        document.getElementById('daftarFormasi').innerHTML = `<p class="text-red-500 text-sm">Gagal memuat data. Pastikan file data.json berada di folder yang sama.</p>`;
+      }
+    }
+
+    function tampilkanData() {
+      const kataKunci = document.getElementById('searchInput').value.toLowerCase();
+      const jenjang = document.getElementById('jenjangFilter').value;
+      const wadah = document.getElementById('daftarFormasi');
+
+      const hasil = semuaData.filter(item => {
+        const cocokKata = item.jabatan.toLowerCase().includes(kataKunci) ||
+                          item.instansi.toLowerCase().includes(kataKunci) ||
+                          item.jurusan.toLowerCase().includes(kataKunci);
+        const cocokJenjang = jenjang === "" || item.jenjang.includes(jenjang);
+        return cocokKata && cocokJenjang;
+      });
+
+      document.getElementById('jumlahData').textContent = hasil.length;
+      wadah.innerHTML = "";
+
+      if (hasil.length === 0) {
+        wadah.innerHTML = `<div class="col-span-2 bg-white p-8 rounded-xl border text-center text-slate-500 text-sm">Belum ada formasi tambahan untuk kata kunci ini. Coba hapus kata kunci pencarian untuk melihat semua data.</div>`;
+        return;
+      }
+
+      hasil.forEach(item => {
+        wadah.innerHTML += `
+          <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 flex flex-col justify-between hover:border-blue-400 transition">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-0.5 rounded">${item.jenjang}</span>
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded">Kuota: ${item.kuota}</span>
+              </div>
+              <h2 class="font-bold text-lg text-slate-900">${item.jabatan}</h2>
+              <p class="text-sm font-medium text-blue-700 mt-0.5">${item.instansi}</p>
+              <p class="text-xs text-slate-500 mt-2">Syarat Jurusan: <span class="text-slate-700">${item.jurusan}</span></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center">
+              <span class="text-xs font-semibold text-slate-700">Gaji: ${item.gaji}</span>
+              <a href="${item.link}" target="_blank" class="text-xs bg-slate-900 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg">Cek di SSCASN →</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', tampilkanData);
+    document.getElementById('jenjangFilter').addEventListener('change', tampilkanData);
+    muatData();
+  </script>
+</body>
+</html>
