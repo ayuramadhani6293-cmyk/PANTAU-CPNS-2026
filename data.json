@@ -1,0 +1,50 @@
+{
+  "last_updated": "2 Desember 2026, 11:00 WIB",
+  "formasi": [
+    {
+      "jabatan": "Auditor Terampil",
+      "instansi": "Kementerian Kehutanan",
+      "jenjang": "D-III",
+      "jurusan": "D-III Teknik Sipil / D-III Teknologi Sipil",
+      "kuota": 38,
+      "gaji": "Rp 2,48 jt – Rp 6,50 jt",
+      "link": "https://bkn.go.id"
+    },
+    {
+      "jabatan": "Penata Laksana Sumber Daya Air Terampil",
+      "instansi": "Kementerian Pertanian",
+      "jenjang": "D-III",
+      "jurusan": "D-III Teknik Sipil / D-III Teknik Pengairan",
+      "kuota": 36,
+      "gaji": "Rp 2,78 jt – Rp 6,70 jt",
+      "link": "https://bkn.go.id"
+    },
+    {
+      "jabatan": "Teknisi Penelitian dan Perekayasaan Terampil",
+      "instansi": "Kementerian Pertanian",
+      "jenjang": "D-III",
+      "jurusan": "D-III Teknik Sipil / D-III Teknik Mesin",
+      "kuota": 4,
+      "gaji": "Rp 2,48 jt – Rp 5,99 jt",
+      "link": "https://bkn.go.id"
+    },
+    {
+      "jabatan": "Asisten Agen Intelijen Terampil",
+      "instansi": "Badan Intelijen Negara (BIN)",
+      "jenjang": "D-III",
+      "jurusan": "D-III Teknik Sipil / Semua Jurusan D-III",
+      "kuota": 2,
+      "gaji": "Rp 4,50 jt – Rp 6,50 jt",
+      "link": "https://bkn.go.id"
+    },
+    {
+      "jabatan": "Asisten Penata Kelola Intelijen Terampil",
+      "instansi": "Badan Intelijen Negara (BIN)",
+      "jenjang": "D-III",
+      "jurusan": "D-III Teknik Sipil / Semua Jurusan D-III",
+      "kuota": 1,
+      "gaji": "Rp 4,50 jt – Rp 6,50 jt",
+      "link": "https://bkn.go.id"
+    }
+  ]
+}
