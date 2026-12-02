@@ -1,0 +1,34 @@
+name: Update Formasi CPNS Otomatis
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil isi repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instal library requests
+        run: pip install requests
+
+      - name: Jalankan robot penarik data
+        run: python update_bot.py
+
+      - name: Simpan perubahan ke website
+        run: |
+          git config --local user.email "bot@github.com"
+          git config --local user.name "CPNS Auto-Bot"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update otomatis formasi CPNS 2026" && git push)
